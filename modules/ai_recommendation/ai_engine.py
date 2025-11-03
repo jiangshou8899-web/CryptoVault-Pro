@@ -9,9 +9,6 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Optional, Tuple, Any
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense, Dropout
 import httpx
 
 from .models import (
@@ -35,39 +32,49 @@ class AIEngine:
         self.initialize_models()
 
     def initialize_models(self):
-        """初始化AI模型"""
-        # 技术分析模型
-        self.technical_model = Sequential([
-            LSTM(50, return_sequences=True, input_shape=(30, 5)),
-            Dropout(0.2),
-            LSTM(50, return_sequences=False),
-            Dropout(0.2),
-            Dense(32, activation='relu'),
-            Dense(1, activation='sigmoid')
-        ])
-        self.technical_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+        """初始化AI模型（TensorFlow 可选）"""
+        try:
+            import tensorflow as tf  # noqa: F401
+            from tensorflow.keras.models import Sequential  # type: ignore
+            from tensorflow.keras.layers import LSTM, Dense, Dropout  # type: ignore
 
-        # 情绪分析模型
-        self.sentiment_model = Sequential([
-            Dense(128, activation='relu', input_shape=(100,)),
-            Dropout(0.2),
-            Dense(64, activation='relu'),
-            Dropout(0.2),
-            Dense(32, activation='relu'),
-            Dense(1, activation='sigmoid')
-        ])
-        self.sentiment_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+            # 技术分析模型
+            self.technical_model = Sequential([
+                LSTM(50, return_sequences=True, input_shape=(30, 5)),
+                Dropout(0.2),
+                LSTM(50, return_sequences=False),
+                Dropout(0.2),
+                Dense(32, activation='relu'),
+                Dense(1, activation='sigmoid')
+            ])
+            self.technical_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
 
-        # 推荐模型
-        self.recommendation_model = Sequential([
-            Dense(128, activation='relu', input_shape=(50,)),
-            Dropout(0.2),
-            Dense(64, activation='relu'),
-            Dropout(0.2),
-            Dense(32, activation='relu'),
-            Dense(1, activation='sigmoid')
-        ])
-        self.recommendation_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+            # 情绪分析模型
+            self.sentiment_model = Sequential([
+                Dense(128, activation='relu', input_shape=(100,)),
+                Dropout(0.2),
+                Dense(64, activation='relu'),
+                Dropout(0.2),
+                Dense(32, activation='relu'),
+                Dense(1, activation='sigmoid')
+            ])
+            self.sentiment_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+            # 推荐模型
+            self.recommendation_model = Sequential([
+                Dense(128, activation='relu', input_shape=(50,)),
+                Dropout(0.2),
+                Dense(64, activation='relu'),
+                Dropout(0.2),
+                Dense(32, activation='relu'),
+                Dense(1, activation='sigmoid')
+            ])
+            self.recommendation_model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+        except Exception:
+            # 未安装TensorFlow时，采用占位模型（不影响API可用性）
+            self.technical_model = None
+            self.sentiment_model = None
+            self.recommendation_model = None
 
     def get_historical_price(self, token_address: str, chain: str, days: int = 30) -> pd.DataFrame:
         """获取历史价格数据"""

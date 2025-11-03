@@ -1,0 +1,34 @@
+# Web框架
+fastapi==0.104.1
+uvicorn==0.24.0
+web3==6.11.3
+eth-account==0.8.0
+
+# 数据库
+sqlalchemy==2.0.23
+redis==5.0.1
+
+# API相关
+requests==2.31.0
+aiohttp==3.9.1
+httpx==0.23.0
+
+# 配置和环境管理
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.0.3
+
+# 日志和监控
+loguru==0.7.2
+
+# 加密和安全
+ecdsa==0.18.0
+bip32==0.0.8
+bip39==0.0.2
+pycryptodome==3.19.0
+cryptography==41.0.7
+solana==0.29.0
+base58==2.0.0
+
+# 添加缺失的包
+mnemonic==0.20

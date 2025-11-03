@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: cryptovault_enterprise
+      POSTGRES_USER: crypto_user
+      POSTGRES_PASSWORD: crypto_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: 
+      context: ./enterprise_backend
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://crypto_user:crypto_password@db:5432/cryptovault_enterprise
+      JWT_SECRET_KEY: your-super-secret-jwt-key-change-in-production
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./enterprise_backend:/app
+
+  frontend:
+    build:
+      context: ./enterprise_frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./enterprise_frontend:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:

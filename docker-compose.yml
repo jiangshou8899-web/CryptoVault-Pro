@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  # 后端服务
+  backend:
+    build:
+      context: ./enterprise_backend
+      dockerfile: Dockerfile
+    container_name: cryptovault-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://cryptovault_user:cryptovault_pass@db:5432/cryptovault_db
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET_KEY=your-super-secret-jwt-key-change-in-production
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./enterprise_backend:/app
+    networks:
+      - cryptovault-network
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./enterprise_frontend
+      dockerfile: Dockerfile
+    container_name: cryptovault-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_BASE_URL=http://backend:8000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./enterprise_frontend:/app
+      - /app/node_modules
+    networks:
+      - cryptovault-network
+
+  # 数据库服务
+  db:
+    image: postgres:13
+    container_name: cryptovault-db
+    environment:
+      - POSTGRES_DB=cryptovault_db
+      - POSTGRES_USER=cryptovault_user
+      - POSTGRES_PASSWORD=cryptovault_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./enterprise_backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - cryptovault-network
+
+  # Redis服务
+  redis:
+    image: redis:6-alpine
+    container_name: cryptovault-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cryptovault-network
+
+  # Nginx反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: cryptovault-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - cryptovault-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  cryptovault-network:
+    driver: bridge
