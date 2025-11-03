@@ -6,8 +6,10 @@ from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from fastapi.staticfiles import StaticFiles
 from config import get_settings
 from utils.logger import logger
+import os
 
 # 导入各模块的路由
 from modules.cold_wallet import router as cold_wallet_router
@@ -40,6 +42,9 @@ app = FastAPI(
     version=settings.APP_VERSION,
     debug=settings.DEBUG
 )
+
+# 挂载静态文件目录
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # 配置CORS
 app.add_middleware(
@@ -140,15 +145,6 @@ async def shutdown_event():
     """应用关闭事件"""
     logger.info(f"{settings.APP_NAME} 正在关闭...")
 
-@app.get("/")
-async def root():
-    """根路径"""
-    return {
-        "message": settings.APP_NAME,
-        "version": settings.APP_VERSION,
-        "status": "running"
-    }
-
 @app.get("/health")
 async def health_check():
     """健康检查"""
@@ -157,12 +153,23 @@ async def health_check():
         "version": settings.APP_VERSION
     }
 
+# 挂载静态文件目录
+static_dir = os.path.join(os.path.dirname(__file__), "static")
+if os.path.exists(static_dir):
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
+# 根路径重定向到静态页面
+@app.get("/")
+async def root():
+    """根路径重定向到Web界面"""
+    return {
+        "message": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "running",
+        "ui": "/static/index.html"
+    }
+
 if __name__ == "__main__":
-    logger.info("启动应用服务器...")
-    uvicorn.run(
-        "main:app",
-        host=settings.HOST,
-        port=settings.PORT,
-        reload=settings.RELOAD,
-        log_config=None  # 使用我们自己的日志配置
-    )
+    import uvicorn
+    # 修改主机地址为 0.0.0.0 以允许外部访问
+    uvicorn.run(app, host="0.0.0.0", port=8000)

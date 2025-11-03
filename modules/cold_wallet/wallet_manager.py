@@ -21,6 +21,8 @@ try:
     SOLANA_AVAILABLE = True
 except ImportError:
     SOLANA_AVAILABLE = False
+    import logging
+    logger = logging.getLogger(__name__)
     logger.warning("Solana库未安装，Solana相关功能将不可用")
 
 from config import get_settings, get_rpc_url
