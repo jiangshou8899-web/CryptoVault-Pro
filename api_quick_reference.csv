@@ -1,0 +1,12 @@
+API名称,官网,用途,免费额度,获取时间,优先级,Python库,速率限制,认证方式
+DeepSeek,https://platform.deepseek.com/,风险分析/智能评分,10元+每日10万tokens,5分钟,⭐⭐⭐,requests + 无需SDK,无限制,API Key
+1inch聚合器,https://api.1inch.io/,DEX最优报价,无限制,0分钟(无需注册),⭐⭐⭐,requests,300请求/秒,无需认证
+Alchemy,https://www.alchemy.com/,Ethereum/Polygon RPC,380万请求/月,10分钟,⭐⭐⭐,web3.py,无限制,API Key
+The Graph,https://thegraph.com/,区块链数据索引,无限制,0分钟(无需注册),⭐⭐⭐,requests (GraphQL),无限制,无需认证
+Uniswap V3,https://uniswap.org/,DEX池数据/交易,无限制(通过The Graph),0分钟,⭐⭐⭐,web3.py + ethers.js,无限制,无需认证
+CoinGecko,https://www.coingecko.com/api,代币价格和市场数据,50请求/分钟,0分钟(无需注册),⭐⭐,pycoingecko 或 requests,50请求/分钟,无需认证
+Telegram Bot,https://core.telegram.org/bots/api,消息推送和通知,无限制,5分钟 (@BotFather),⭐⭐,python-telegram-bot,30消息/秒,Bot Token
+Binance,https://www.binance.com/,交易所现货交易,1200请求/分钟,15分钟(需验证),⭐⭐⭐,python-binance,1200请求/分钟,API Key + Secret
+Etherscan,https://etherscan.io/apis,以太坊区块浏览器数据,500万请求/天,10分钟,⭐⭐,requests,5请求/秒,API Key
+Raydium,https://raydium.io/,Solana DEX交易,无限制,0分钟,⭐⭐,@raydium-io/raydium-sdk,无限制,无需认证
+OKX DEX API,https://www.okx.com/,多链DEX聚合报价,有限额度,15分钟,⭐⭐,requests + hmac,体验限制,Project Key + Secret

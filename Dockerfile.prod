@@ -1,35 +1,34 @@
 # 使用Python 3.11作为基础镜像
 FROM python:3.11-slim
 
-# 设置环境变量
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
 # 设置工作目录
 WORKDIR /app
 
-# 安装系统依赖
+# 安装系统依赖，包括构建coincurve所需的工具
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         gcc \
         g++ \
-        libpq-dev \
+        make \
+        libtool \
+        pkg-config \
+        automake \
     && rm -rf /var/lib/apt/lists/*
 
-# 复制依赖文件
+# 复制生产环境依赖文件
 COPY requirements.prod.txt .
 
 # 安装Python依赖
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.prod.txt
 
-# 创建非root用户
+# 添加非root用户
 RUN adduser --disabled-password --gecos '' appuser
 
-# 复制项目代码
+# 复制应用代码
 COPY . .
 
-# 更改文件所有者
+# 设置文件权限
 RUN chown -R appuser:appuser /app
 
 # 切换到非root用户

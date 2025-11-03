@@ -1,0 +1,79 @@
+{
+  "app_name": "CryptoVault Pro",
+  "version": "1.0.0",
+  "description": "加密货币交易平台模块化安装配置",
+  "modules": [
+    {
+      "name": "cold_wallet",
+      "display_name": "多链冷钱包",
+      "description": "支持多种区块链的钱包创建和管理功能",
+      "required": true,
+      "dependencies": ["web3", "cryptography", "pycryptodome"],
+      "default_enabled": true
+    },
+    {
+      "name": "dex_aggregator",
+      "display_name": "DEX交易聚合",
+      "description": "聚合多个去中心化交易所的交易路由",
+      "required": false,
+      "dependencies": ["web3", "aiohttp", "httpx"],
+      "default_enabled": true
+    },
+    {
+      "name": "ai_recommendation",
+      "display_name": "AI智能推荐",
+      "description": "基于机器学习的投资建议和分析",
+      "required": false,
+      "dependencies": ["pandas", "numpy", "scikit-learn", "tensorflow"],
+      "default_enabled": true
+    },
+    {
+      "name": "token_sniper",
+      "display_name": "新币狙击",
+      "description": "自动监听和抢购新发布的代币",
+      "required": false,
+      "dependencies": ["web3", "aiohttp"],
+      "default_enabled": true
+    },
+    {
+      "name": "data_transparency",
+      "display_name": "数据透明",
+      "description": "提供交易数据的透明度和可追溯性",
+      "required": false,
+      "dependencies": ["pandas", "numpy"],
+      "default_enabled": true
+    },
+    {
+      "name": "market_sentiment",
+      "display_name": "市场热度分析",
+      "description": "分析市场情绪和代币热度",
+      "required": false,
+      "dependencies": ["pandas", "numpy", "requests"],
+      "default_enabled": true
+    },
+    {
+      "name": "solana_dex",
+      "display_name": "Solana DEX",
+      "description": "Solana链上的去中心化交易功能",
+      "required": false,
+      "dependencies": ["solana"],
+      "default_enabled": false
+    },
+    {
+      "name": "bridge",
+      "display_name": "跨链桥",
+      "description": "不同区块链之间的资产转移功能",
+      "required": false,
+      "dependencies": ["web3"],
+      "default_enabled": false
+    },
+    {
+      "name": "flashbots",
+      "display_name": "Flashbots防抢跑",
+      "description": "防止交易被抢跑的保护机制",
+      "required": false,
+      "dependencies": ["web3", "aiohttp"],
+      "default_enabled": false
+    }
+  ]
+}

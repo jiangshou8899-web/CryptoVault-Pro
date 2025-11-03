@@ -9,7 +9,7 @@ def test_imports():
     errors = []
     
     print("=" * 60)
-    print("🧪 开始测试模块导入...")
+    print("开始测试模块导入...")
     print("=" * 60)
     
     modules_to_test = [
@@ -26,30 +26,33 @@ def test_imports():
     for module_name, description in modules_to_test:
         try:
             __import__(module_name)
-            print(f"✅ {description:30} - 导入成功")
+            print(f"OK  {description:30} - 导入成功")
         except ImportError as e:
-            error_msg = f"❌ {description:30} - 导入失败: {e}"
+            error_msg = f"ERR {description:30} - 导入失败: {e}"
             print(error_msg)
             errors.append(error_msg)
         except Exception as e:
-            error_msg = f"⚠️  {description:30} - 导入异常: {e}"
+            error_msg = f"WARN {description:30} - 导入异常: {e}"
             print(error_msg)
             errors.append(error_msg)
     
     print("=" * 60)
     if errors:
-        print(f"❌ 发现 {len(errors)} 个错误:")
+        print(f"发现 {len(errors)} 个错误:")
         for error in errors:
             print(f"  - {error}")
         return False
     else:
-        print("✅ 所有模块导入成功！")
+        print("所有模块导入成功！")
         print("=" * 60)
-        print("🚀 可以运行: python run.py")
+        print("可以运行: python run.py")
         return True
 
 if __name__ == "__main__":
     success = test_imports()
     sys.exit(0 if success else 1)
+
+
+
 
 
